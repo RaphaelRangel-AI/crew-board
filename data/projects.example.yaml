@@ -1,0 +1,25 @@
+# Example projects.yaml with made-up projects. Copy to projects.yaml and edit, or run
+# python -m server.projects to draft one from your disk.
+version: 1
+defaults:
+  stale_after_days: 14
+projects:
+  - id: stamp-app
+    name: Stamp App
+    tag: app
+    folders: [C:\Users\you\Desktop\Stamp App]
+    repo: C:\Users\you\Desktop\Stamp App
+    phase: "Album layout built"
+    deadline: null            # optional; leave it null when there is no deadline
+    next_step: "Test the reminders"
+    progress: auto            # auto = done milestones / all milestones, or 0..100
+    progress_note: ""         # optional; one plain line shown with a hand-set progress
+    status: ""                # "done" moves the project into the finished rows
+    milestones:
+      - { title: "Calendar", done: 2025-01-10 }
+      - { title: "Reminders", done: null, due: 2030-02-01 }
+    schedule: ""
+    uses: { agents: [], skills: [] }
+    planned_agents:
+      - { name: lead, match: { main_session: true } }
+candidates: []

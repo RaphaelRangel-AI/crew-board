@@ -1,0 +1,14 @@
+version: 1
+# One block per line group. Days: monday..sunday, weekdays, daily, or a date YYYY-MM-DD.
+# Times are local, 24 h. "when" is a shortcut: morning 09:00 to 12:00, afternoon 13:00
+# to 17:00, evening 19:00 to 22:00. Give either when, or start and end.
+# Copy this file to data/schedule.yaml and use your own project ids.
+blocks:
+  - project: stamp-app
+    day: tuesday
+    when: morning
+    note: review
+  - project: stamp-app
+    day: weekdays
+    start: "14:00"
+    end: "17:00"

@@ -1,0 +1,5 @@
+# Crew Board needs Python 3.12 or newer and this one package.
+# setup.cmd installs it with: python -m pip install -r requirements.txt
+
+# Reads data/projects.yaml and data/schedule.yaml. MIT license.
+PyYAML>=6.0

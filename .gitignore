@@ -1,0 +1,10 @@
+# Personal data never leaves this PC: the activity log, project list, plan, hints and settings.
+data/*
+!data/projects.example.yaml
+!data/schedule.example.yaml
+*.log
+*.tmp
+__pycache__/
+tests/out/
+# Optional private word list for tools/gate.py. Never commit it.
+.gate-words.txt

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "about": "Example roles the starter may draw from when a person is unsure which agents they want (SKILL.md stage 5): a pool of ideas, never a recipe. None is recommended, no team shape is the right one, and the person picks any agents they like, with any names. Only the roles they say yes to reach the board. The model is only what the tool uses when none is given.",
+  "supervisor": {
+    "name": "supervisor",
+    "role": "supervisor",
+    "engine": "This chat's own engine, as the board receives it from the chat; never a fixed one.",
+    "purpose": "This chat: holds the plan, talks with you and launches the agents you choose.",
+    "why": "This chat is where you plan and talk; its box shows it on the map."
+  },
+  "reader": {
+    "role": "reader",
+    "model": "claude-sonnet-5-5",
+    "purpose": "Reads the whole project to the end and hands back a summary: what it is, how it is built, what is done and what is open.",
+    "why": "You said yes to a reader, so the plan starts from what your project really holds, and this chat's memory stays clear."
+  },
+  "researcher": {
+    "role": "researcher",
+    "model": "claude-sonnet-5-5",
+    "purpose": "Researches what exists, the tools and the risks for one topic.",
+    "why": "You said yes to researching this first, so the plan rests on facts."
+  },
+  "layouts": {
+    "web": {
+      "title": "Web page",
+      "tag": "web",
+      "steps_note": "Example roles for a web page.",
+      "roles": [
+        {"name": "builder", "role": "builder", "model": "claude-sonnet-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": [], "hands_off_to": ["critic"],
+         "purpose": "Writes the pages and the code for the step.",
+         "why": "Can write the pages and the code you plan."},
+        {"name": "critic", "role": "critic", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": ["builder"], "hands_off_to": [],
+         "purpose": "Checks the work against the step's done list.",
+         "why": "Can look over finished work against what you asked for."},
+        {"name": "skeptic", "role": "skeptic", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": ["critic"], "hands_off_to": [],
+         "purpose": "Looks for what could still go wrong after a check.",
+         "why": "Can hunt for problems a first look missed."}
+      ]
+    },
+    "app": {
+      "title": "App",
+      "tag": "app",
+      "steps_note": "Example roles for an app.",
+      "roles": [
+        {"name": "builder", "role": "builder", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": [], "hands_off_to": ["critic"],
+         "purpose": "Writes the code and the tests for the step.",
+         "why": "Can write the code and the tests you plan."},
+        {"name": "critic", "role": "critic", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": ["builder"], "hands_off_to": [],
+         "purpose": "Runs the tests and checks the step's done list.",
+         "why": "Can run the tests and look over finished work."},
+        {"name": "skeptic", "role": "skeptic", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": ["critic"], "hands_off_to": [],
+         "purpose": "Looks for what could still go wrong: logins, saved data, anything that can lose work.",
+         "why": "Can hunt for problems a first look missed."}
+      ]
+    },
+    "game": {
+      "title": "Game",
+      "tag": "game",
+      "steps_note": "Example roles for a game.",
+      "roles": [
+        {"name": "designer", "role": "designer", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": [], "hands_off_to": ["builder"],
+         "purpose": "Writes down the game's rules, levels and look.",
+         "why": "Can put how the game plays and looks into words."},
+        {"name": "builder", "role": "builder", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": [], "hands_off_to": ["critic"],
+         "purpose": "Builds one playable piece of the game.",
+         "why": "Can build the pieces of the game you plan."},
+        {"name": "critic", "role": "critic", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": ["builder"], "hands_off_to": [],
+         "purpose": "Plays and checks each piece against the game's written rules.",
+         "why": "Can play each piece and say what does not work."},
+        {"name": "skeptic", "role": "skeptic", "model": "claude-opus-5-5", "suggested": false,
+         "reports_to": "supervisor", "reviews": ["critic"], "hands_off_to": [],
+         "purpose": "Looks for what could still go wrong, like saving the player's progress.",
+         "why": "Can hunt for problems a first look missed."}
+      ]
+    }
+  }
+}
